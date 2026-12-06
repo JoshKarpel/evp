@@ -79,6 +79,10 @@ so the upgrade isn't urgent for counterweight's speed.
 - **arm64 macOS builds on `macos-latest` again.**
   On the macOS 26 image, Zig 0.15.2 can't link its own build runner against libSystem,
   so `ci.yml` and `build.yml` run on `macos-15`; once the new Zig builds Ghostty on `macos-latest`, they move back.
+- **Windows builds without overriding the STL's compiler check.**
+  The MSVC standard library on GitHub's Windows image refuses Clang before 22, and Zig 0.15.2's is 20,
+  so the Windows jobs set `CCC_OVERRIDE_OPTIONS` to add `_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH`.
+  Zig 0.17's Clang is 22, so the variable goes.
 
 `Row`, `Style`, `Frame`, `ScrolledOff` and `History` don't change.
 

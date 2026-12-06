@@ -52,6 +52,10 @@ so a new libghostty-vt release can need a new Zig:
 4. While Zig is 0.15, CI builds macOS on `macos-15`,
    since Zig 0.15.2 can't link on GitHub's macOS 26 image (`macos-latest`).
    With a newer Zig, try `macos-latest` in `ci.yml` and `build.yml`.
+5. While Zig's Clang is older than 22 (Zig 0.15.2's is 20), the Windows jobs in `ci.yml` and `build.yml`
+   set `CCC_OVERRIDE_OPTIONS` to add `_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH`,
+   since the MSVC standard library on GitHub's Windows image refuses Clang before 22.
+   Zig 0.17's Clang is 22, so with it, drop the variable from both.
 
 [`plans/upgrade-libghostty-vt.md`](https://github.com/JoshKarpel/evp/blob/main/plans/upgrade-libghostty-vt.md)
 covers the next release and what evp gains from it.
