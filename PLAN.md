@@ -355,7 +355,7 @@ What evp adds is mostly Zig on every runner that compiles, and a cache for Ghost
   `before-script-linux` runs in the same shell as `maturin build`, so it installs mise and runs `mise install` from the repository's `mise.toml`:
 
   ```bash
-  curl -fsSL https://mise.run | MISE_VERSION=v2026.10.12 MISE_INSTALL_MUSL=1 sh
+  curl -fsSL https://mise.run | MISE_VERSION=v2026.11.14 MISE_INSTALL_MUSL=1 sh
   export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
   mise trust
   mise install
