@@ -34,6 +34,10 @@ jobs:
     permissions:
       contents: read
 
+    # ci.yml says why; keep the two in step.
+    env:
+      CCC_OVERRIDE_OPTIONS: ${{ matrix.os == 'windows-latest' && '+-D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH' || '' }}
+
     defaults:
       run:
         shell: bash
@@ -46,9 +50,9 @@ jobs:
 
       # Zig and Rust for the macOS and Windows builds, which run on the runner, and uv for testing the wheel.
       - name: Install tools
-        uses: jdx/mise-action@6be3c7ed4c21d4f76b208d351d95aac273ebb76d  # v5.2.4
+        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a  # v5.2.10
         with:
-          version: 2026.10.12
+          version: 2026.11.14
           cache: false
 
       # On Linux this builds in maturin-action's manylinux2014 container, which mounts only the workspace,
@@ -57,11 +61,11 @@ jobs:
       - name: Build wheel
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b  # v1.51.0
         with:
-          maturin-version: v1.15.0
+          maturin-version: v1.16.0
           manylinux: auto
           args: --release --out dist
           before-script-linux: |
-            curl -fsSL https://mise.run | MISE_VERSION=v2026.10.12 MISE_INSTALL_MUSL=1 sh
+            curl -fsSL https://mise.run | MISE_VERSION=v2026.11.14 MISE_INSTALL_MUSL=1 sh
             export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
             mise trust
             mise install
@@ -98,7 +102,7 @@ jobs:
       - name: Build sdist
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b  # v1.51.0
         with:
-          maturin-version: v1.15.0
+          maturin-version: v1.16.0
           command: sdist
           args: --out dist
 
