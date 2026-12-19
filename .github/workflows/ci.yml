@@ -40,7 +40,7 @@ jobs:
 
       - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca  # v5.6.0
         with:
-          version: 2026.11.14
+          version: 2026.12.7
 
       # Without the cache every job clones and builds Ghostty, which libghostty-vt-sys's
       # build.rs does into target/.

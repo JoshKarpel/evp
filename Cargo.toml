@@ -2,6 +2,8 @@
 name = "evp"
 version = "0.1.0"
 edition = "2024"
+# The oldest Cargo that applies .cargo/config.toml's global-min-publish-age.
+rust-version = "1.100"
 
 [lib]
 name = "_evp"

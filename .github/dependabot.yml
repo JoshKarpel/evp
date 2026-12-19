@@ -1,8 +1,69 @@
 version: 2
-updates:
-  - package-ecosystem: github-actions
-    directory: /
+
+# Every ecosystem's version updates, majors included, arrive together as one weekly PR.
+# Security updates open as advisories appear, one PR per ecosystem.
+# The schedule and the PR limit belong on the group:
+# on an update that joins it, Dependabot's own config check fails.
+# Dependabot has no mise ecosystem, so the tools pinned in mise.toml
+# (and the mise version the workflows pin) are bumped by hand.
+multi-ecosystem-groups:
+  dependencies:
     schedule:
       interval: weekly
       day: saturday
     open-pull-requests-limit: 1
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    # Leave the lower bounds in pyproject.toml alone while they admit the new release:
+    # they name the version a feature or fix needs, and the lockfile pins the rest.
+    versioning-strategy: increase-if-necessary
+    # The 7 days match pyproject.toml's exclude-newer,
+    # so a shorter cooldown here would only propose releases uv refuses to resolve.
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      uv-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  # A libghostty-vt bump can need a Zig bump in mise.toml, which Dependabot can't make;
+  # plans/upgrade-libghostty-vt.md covers the next one.
+  - package-ecosystem: cargo
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    # The 7 days match .cargo/config.toml's global-min-publish-age.
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    groups:
+      cargo-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: pre-commit
+    directory: /
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    groups:
+      pre-commit-security:
+        applies-to: security-updates
+        patterns: ["*"]
