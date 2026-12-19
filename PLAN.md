@@ -355,7 +355,7 @@ What evp adds is mostly Zig on every runner that compiles, and a cache for Ghost
   `before-script-linux` runs in the same shell as `maturin build`, so it installs mise and runs `mise install` from the repository's `mise.toml`:
 
   ```bash
-  curl -fsSL https://mise.run | MISE_VERSION=v2026.11.14 MISE_INSTALL_MUSL=1 sh
+  curl -fsSL https://mise.run | MISE_VERSION=v2026.12.7 MISE_INSTALL_MUSL=1 sh
   export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
   mise trust
   mise install
@@ -366,7 +366,7 @@ What evp adds is mostly Zig on every runner that compiles, and a cache for Ghost
 - **Docs** (`.github/workflows/docs.yml`): builds the extension and an mkdocs site with `--strict`,
   as waxy's does (a home page, the API reference from the stub's docstrings, a changelog, and maintaining notes),
   and deploys it to GitHub Pages on pushes to `main`.
-- **Dependabot** for GitHub Actions, weekly.
+- **Dependabot** for GitHub Actions, uv, Cargo and pre-commit, grouped into one weekly PR.
 - **pre-commit**: `pre-commit-hooks`, `check-jsonschema`'s workflow and Dependabot checks,
   `just --fmt`, and `just fix`'s formatters and linters (ruff, `cargo fmt`, clippy).
 - **A justfile** with waxy's recipes, grouped by Python and Rust, including its exports of

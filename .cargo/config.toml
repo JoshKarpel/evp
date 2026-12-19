@@ -5,3 +5,8 @@
 # A RUSTFLAGS environment variable replaces this list rather than extending it, so CI repeats the
 # flag in its own rustflags.
 rustflags = ["--cfg", "pyo3_disable_reference_pool"]
+
+[registry]
+# Skip crates published in the last week when resolving, as supply-chain defense.
+# Cargo before 1.100 ignores this silently, hence Cargo.toml's rust-version.
+global-min-publish-age = "7 days"

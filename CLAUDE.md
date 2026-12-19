@@ -136,7 +136,8 @@ Build and test gotchas:
 ## Dependencies
 
 Add Python packages with `uv add` and Rust crates with `cargo add`, not by editing `pyproject.toml` or `Cargo.toml`,
-so the lockfiles stay in sync. `pyproject.toml`'s `exclude-newer` and mise's `minimum_release_age` apply a 7-day cooldown.
+so the lockfiles stay in sync. `pyproject.toml`'s `exclude-newer`, `.cargo/config.toml`'s `global-min-publish-age`,
+and mise's `minimum_release_age` apply a 7-day cooldown, and Dependabot's in `.github/dependabot.yml` matches them.
 
 ## Changing the API
 
